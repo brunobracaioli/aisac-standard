@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aisac-validate"
+version = "0.1.0"
+description = "Validate AISAC workloop definitions (loop.md) against the workloop schema — stdlib-only, zero runtime dependencies."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Bruno Bracaioli" }]
+keywords = ["workloop", "aisac", "validator", "mape-k", "agents", "ai-systems-as-code"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+# Zero runtime dependencies is a hard contract (ADR 0004): the validator runs
+# in consumers' CI and inside the private kernel's enforcement path, so it must
+# have no third-party supply-chain surface. Do not add runtime dependencies.
+dependencies = []
+
+[project.scripts]
+aisac-validate = "aisac_validate.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/brunobracaioli/aisac-standard"
+Repository = "https://github.com/brunobracaioli/aisac-standard"
+Documentation = "https://github.com/brunobracaioli/aisac-standard#readme"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aisac_validate"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/aisac_validate", "README.md", "tests"]

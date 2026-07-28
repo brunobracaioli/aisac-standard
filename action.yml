@@ -1,0 +1,40 @@
+name: "AISAC workloop validator"
+description: "Validate AISAC workloop definitions (loop.md) against the workloop schema."
+author: "Bruno Bracaioli"
+branding:
+  icon: check-circle
+  color: purple
+
+inputs:
+  path:
+    description: "Directory to search (recursively) for loop.md definitions."
+    required: false
+    default: "loops/"
+  version:
+    description: "aisac-validate version to install. Pin a full version for reproducible CI."
+    required: false
+    default: "0.1.0"
+  python-version:
+    description: "Python version to set up."
+    required: false
+    default: "3.10"
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v7
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Install aisac-validate
+      shell: bash
+      run: python -m pip install "aisac-validate==${{ inputs.version }}"
+    - name: Validate workloops
+      shell: bash
+      run: |
+        mapfile -t files < <(find "${{ inputs.path }}" -type f -name loop.md | sort)
+        if [ "${#files[@]}" -eq 0 ]; then
+          echo "::error::no loop.md found under '${{ inputs.path }}'"
+          exit 1
+        fi
+        printf 'aisac-validate: %d definition(s) under %s\n' "${#files[@]}" "${{ inputs.path }}"
+        aisac-validate "${files[@]}"
