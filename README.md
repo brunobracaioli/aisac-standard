@@ -27,6 +27,7 @@ ever turns. This repo publishes that contract and the tool that enforces it.
 
 | Path | What it is |
 |---|---|
+| [`docs/explanation/why-workloops.md`](docs/explanation/why-workloops.md) | The essay — why workloops, in one read (EN · [PT](docs/explanation/why-workloops.pt-BR.md)) |
 | [`docs/explanation/workloop.md`](docs/explanation/workloop.md) | The workloop concept — why it's shaped this way (EN) |
 | [`docs/explanation/workloop.pt-BR.md`](docs/explanation/workloop.pt-BR.md) | O mesmo, em português |
 | [`docs/reference/workloop-schema.md`](docs/reference/workloop-schema.md) | The enforceable schema — every field and rule |
